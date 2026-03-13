@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './App.css';
 
 // Using local asset paths (placeholders for now, will link generated images)
@@ -9,17 +9,28 @@ const THERMAL_IMG = '/assets/thermal.png';
 const VIBE_IMG = '/assets/vibe.png';
 
 function App() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
     <div className="app">
       <nav className="navbar glass">
         <div className="container nav-content">
           <div className="logo">THE CORRECT STEPS</div>
-          <ul className="nav-links">
-            <li><a href="#home" className="active">HOME</a></li>
-            <li><a href="#services">SERVICES</a></li>
-            <li><a href="#sim-hub">SIMULATION HUB</a></li>
-            <li><a href="#about">ABOUT US</a></li>
-            <li><a href="#contact">CONTACT</a></li>
+
+          <button
+            className="mobile-menu-btn"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            ☰
+          </button>
+
+          <ul className={`nav-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
+            <li><a href="#home" className="active" onClick={() => setIsMobileMenuOpen(false)}>HOME</a></li>
+            <li><a href="#services" onClick={() => setIsMobileMenuOpen(false)}>SERVICES</a></li>
+            <li><a href="#sim-hub" onClick={() => setIsMobileMenuOpen(false)}>SIMULATION HUB</a></li>
+            <li><a href="#about" onClick={() => setIsMobileMenuOpen(false)}>ABOUT US</a></li>
+            <li><a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>CONTACT</a></li>
           </ul>
         </div>
       </nav>
