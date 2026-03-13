@@ -13,6 +13,9 @@ function App() {
 
   return (
     <div className="app">
+      <div className="shade-left"></div>
+      <div className="shade-center"></div>
+      <div className="shade-right"></div>
       <nav className="navbar glass">
         <div className="container nav-content">
           <div className="logo" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
