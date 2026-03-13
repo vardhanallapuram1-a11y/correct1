@@ -15,22 +15,33 @@ function App() {
     <div className="app">
       <nav className="navbar glass">
         <div className="container nav-content">
-          <div className="logo">THE CORRECT STEPS</div>
+          <div className="logo" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3L2 8L12 13L22 8L12 3Z" stroke="var(--primary-accent)" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M2 12L12 17L22 12" stroke="var(--primary-accent)" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M2 16L12 21L22 16" stroke="var(--primary-accent)" strokeWidth="2" strokeLinejoin="round" />
+            </svg>
+            THE CORRECT STEPS
+          </div>
 
           <button
             className="mobile-menu-btn"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
-            ☰
+            <svg width="28" height="20" viewBox="0 0 24 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="24" height="2" fill="currentColor" />
+              <rect y="7" width="24" height="2" fill="currentColor" />
+              <rect y="14" width="24" height="2" fill="currentColor" />
+            </svg>
           </button>
 
           <ul className={`nav-links ${isMobileMenuOpen ? 'mobile-open' : ''}`}>
             <li><a href="#home" className="active" onClick={() => setIsMobileMenuOpen(false)}>HOME</a></li>
-            <li><a href="#services" onClick={() => setIsMobileMenuOpen(false)}>SERVICES</a></li>
-            <li><a href="#sim-hub" onClick={() => setIsMobileMenuOpen(false)}>SIMULATION HUB</a></li>
-            <li><a href="#about" onClick={() => setIsMobileMenuOpen(false)}>ABOUT US</a></li>
+            <li><a href="#solutions" onClick={() => setIsMobileMenuOpen(false)}>SOLUTIONS</a></li>
+            <li><a href="#tech-stack" onClick={() => setIsMobileMenuOpen(false)}>TECH STACK</a></li>
             <li><a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>CONTACT</a></li>
+            <li><a href="#consult" className="btn-secondary nav-btn" onClick={() => setIsMobileMenuOpen(false)}>CONSULT AN EXPERT</a></li>
           </ul>
         </div>
       </nav>
@@ -40,32 +51,38 @@ function App() {
         <img src={HERO_IMG} alt="Aerospace Engineering" className="hero-bg" />
         <div className="container hero-content">
           <div className="hero-text">
-            <h1>AEROSPACE ENGINEERING</h1>
-            <p className="subtitle">FROM ATMOSPHERE TO ORBIT: VALIDATED DESIGNS</p>
+            <h2>Problem Solving Robotics & Automation</h2>
+            <h1>Engineering Answers for Industrial & Defense Issues</h1>
+            <p className="subtitle">We provide mission-critical robotics and automation solutions through advanced CAD, Crash & Impact dynamics, and biomechanical principles.</p>
             <div className="hero-btns">
-              <button className="btn-primary">BEFORE VS AFTER</button>
-              <button className="btn-secondary">UPLOAD CAD FOR AUDIT</button>
+              <button className="btn-primary">Start Project</button>
+              <button className="btn-secondary">Our Methodology</button>
             </div>
           </div>
         </div>
       </header>
 
-      <section className="services-grid container">
-        <div className="service-card">
-          <img src={CFD_IMG} alt="CFD" />
-          <p>CFD & AEROMICE ENGINEERING</p>
+      <section className="services-grid-wrapper container">
+        <div className="services-header">
+          <h2>Core Automation & Robotic Solutions</h2>
         </div>
-        <div className="service-card">
-          <img src={LIGHT_IMG} alt="Lightweighting" />
-          <p>LIGHTWEIGHTING & COMPOSITES</p>
-        </div>
-        <div className="service-card">
-          <img src={THERMAL_IMG} alt="Thermal" />
-          <p>THERMAL ANALYSIS</p>
-        </div>
-        <div className="service-card">
-          <img src={VIBE_IMG} alt="Vibration" />
-          <p>VIBRATION & ANALYSIS</p>
+        <div className="services-grid">
+          <div className="service-card">
+            <img src={CFD_IMG} alt="Robotics" />
+            <p>PROBLEM-SOLVING ROBOTICS</p>
+          </div>
+          <div className="service-card">
+            <img src={LIGHT_IMG} alt="Automation" />
+            <p>AUTOMATION SOLUTIONS</p>
+          </div>
+          <div className="service-card">
+            <img src={THERMAL_IMG} alt="FEM" />
+            <p>FEM & STRUCTURAL ANALYSIS</p>
+          </div>
+          <div className="service-card">
+            <img src={VIBE_IMG} alt="Crash" />
+            <p>CRASH & IMPACT SIMULATION</p>
+          </div>
         </div>
       </section>
 
@@ -149,7 +166,7 @@ function App() {
           <h2>SOLVE YOUR TECHNICAL ISSUES</h2>
           <p className="subtitle">Our approach combines fundamental physics with advanced robotics to provide the correct steps for industrial automation.</p>
           <div className="tech-issues-btns">
-            <button className="btn-outline-primary">EMAIL CONTACT</button>
+            <button className="btn-outline-primary" onClick={() => window.location.href = 'mailto:contact@thecorrectsteps.com'}>EMAIL CONTACT</button>
             <button className="btn-solid-muted">CASE STUDIES</button>
           </div>
         </div>

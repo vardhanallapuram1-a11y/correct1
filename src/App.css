@@ -50,6 +50,12 @@
   color: var(--primary-accent);
 }
 
+.nav-btn.btn-secondary {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  border-radius: 4px;
+}
+
 /* Hero Section */
 .hero {
   position: relative;
@@ -129,11 +135,24 @@
 }
 
 /* Services Grid */
+.services-grid-wrapper {
+  margin-bottom: 4rem;
+}
+
+.services-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.services-header h2 {
+  font-size: 2rem;
+  color: var(--text-high);
+}
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 3rem;
-  margin-bottom: 4rem;
 }
 
 .service-card {
@@ -563,9 +582,14 @@ h3 {
 
   .nav-content {
     flex-direction: row;
-    /* Keep logo and hamburger side by side */
-    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+    white-space: nowrap;
   }
 
   .mobile-menu-btn {
@@ -578,17 +602,28 @@ h3 {
 
   .nav-links {
     display: none;
-    /* Hide default horizontal list */
     width: 100%;
     flex-direction: column;
     align-items: center;
-    padding-top: 1rem;
+    background: var(--bg-color);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding: 2rem 0;
     gap: 1.5rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    border-top: 1px solid var(--border-color);
   }
 
   .nav-links.mobile-open {
     display: flex;
-    /* Show when open */
+  }
+
+  .nav-links a {
+    font-size: 1.2rem;
+    width: 100%;
+    text-align: center;
+    padding: 0.5rem;
   }
 
   .hero {
